@@ -14,7 +14,7 @@ struct NotesReunionApp: App {
 
 final class Delegue: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
-        journal("lancement de Notes Réunion")
+        journal("lancement de Lib Meeting Notes")
         Notifications.shared.preparer()
         MainActor.assumeIsolated {
             BarreDesMenus.shared.installer()
@@ -52,7 +52,7 @@ final class Delegue: NSObject, NSApplicationDelegate {
                     c.basculerEnregistrement()
                     // Un lien peut venir d'ailleurs : un démarrage par lien est toujours signalé.
                     if demarre && !Reglages.shared.rappel {
-                        Notifications.shared.envoyer(titre: "Enregistrement lancé par un lien", texte: "Notes Réunion enregistre. ⌥⌘R pour arrêter.")
+                        Notifications.shared.envoyer(titre: "Enregistrement lancé par un lien", texte: "Lib Meeting Notes enregistre. ⌥⌘R pour arrêter.")
                     }
                 case "pause": ControleurEnregistrement.shared.basculerPause()
                 case "panneau": BarreDesMenus.shared.ouvrir()

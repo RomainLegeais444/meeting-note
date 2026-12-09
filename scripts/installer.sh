@@ -1,10 +1,10 @@
 #!/bin/zsh
-# Installe (ou met à jour) Notes Réunion : outils, modèles de transcription, appli dans /Applications.
+# Installe (ou met à jour) Lib Meeting Notes : outils, modèles de transcription, appli dans /Applications.
 # Usage : ~/dev/notes-reunion/scripts/installer.sh   (relançable sans risque : ce qui est déjà là est gardé)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-APPLI="/Applications/Notes Réunion.app"
+APPLI="/Applications/Lib Meeting Notes.app"
 SUPPORT="$HOME/Library/Application Support/NotesReunion"
 MODELES="$SUPPORT/modeles"
 
@@ -12,7 +12,7 @@ ok()   { print -P "%F{green}✓%f $1"; }
 info() { print -P "%F{blue}→%f $1"; }
 stop() { print -P "%F{red}✗ $1%f"; exit 1; }
 
-print -P "%BInstallation de Notes Réunion%b\n"
+print -P "%BInstallation de Lib Meeting Notes%b\n"
 
 # 1. Outils de compilation d'Apple
 xcrun swift --version >/dev/null 2>&1 || stop "Outils de développement absents. Tape : xcode-select --install, accepte, puis relance ce script."
@@ -62,18 +62,23 @@ scripts/creer-certificat.sh
 scripts/construire.sh
 if pgrep -x NotesReunion >/dev/null; then
   info "Fermeture de la version en cours (un enregistrement en cours est terminé et sauvegardé)…"
-  osascript -e 'quit app "Notes Réunion"' >/dev/null 2>&1 || true
+  osascript -e 'quit app "Lib Meeting Notes"' >/dev/null 2>&1 || true
   for i in {1..60}; do pgrep -x NotesReunion >/dev/null || break; sleep 1; done
   pkill -x NotesReunion 2>/dev/null || true
 fi
-ditto "build/Notes Réunion.app" "$APPLI"
+# Ancien nom (avant le 09/12/2026) : on quitte et on met l'ancienne appli à la corbeille.
+if [ -d "/Applications/Notes Réunion.app" ]; then
+  osascript -e 'quit app "Notes Réunion"' >/dev/null 2>&1 || true
+  osascript -e 'tell application "Finder" to delete POSIX file "/Applications/Notes Réunion.app"' >/dev/null 2>&1 || true
+fi
+ditto "build/Lib Meeting Notes.app" "$APPLI"
 ok "Appli installée : $APPLI"
 open "$APPLI"
 sleep 2
 
 # 7. Ouverture à la session
 REP=""
-read "REP?Ouvrir Notes Réunion à chaque ouverture de session ? (o/n) " || true
+read "REP?Ouvrir Lib Meeting Notes à chaque ouverture de session ? (o/n) " || true
 if [[ "$REP" == [oOyY]* ]]; then
   open "notes-reunion://ouverture-session?activer=oui"; ok "Ouverture à la session activée"
 else

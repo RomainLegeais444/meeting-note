@@ -5,9 +5,9 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>fr</string>
 	<key>CFBundleDisplayName</key>
-	<string>Notes Réunion</string>
+	<string>Lib Meeting Notes</string>
 	<key>CFBundleName</key>
-	<string>Notes Réunion</string>
+	<string>Lib Meeting Notes</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundleExecutable</key>
@@ -29,11 +29,11 @@
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.productivity</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Notes Réunion enregistre ta voix pendant les réunions et les appels. L'audio reste sur ce Mac.</string>
+	<string>Lib Meeting Notes enregistre ta voix pendant les réunions et les appels. L'audio reste sur ce Mac.</string>
 	<key>NSAudioCaptureUsageDescription</key>
-	<string>Notes Réunion capte le son de l'ordinateur pour enregistrer la voix des participants d'une visio ou d'un appel. L'audio reste sur ce Mac.</string>
+	<string>Lib Meeting Notes capte le son de l'ordinateur pour enregistrer la voix des participants d'une visio ou d'un appel. L'audio reste sur ce Mac.</string>
 	<key>NSAppleEventsUsageDescription</key>
-	<string>Notes Réunion récupère les enregistrements d'appels rangés dans Notes.</string>
+	<string>Lib Meeting Notes récupère les enregistrements d'appels rangés dans Notes.</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>

@@ -71,7 +71,7 @@ final class ControleurEnregistrement: ObservableObject {
 
     private func demarrer() async {
         guard await Self.autoriserMicro() else {
-            echouer("Accès au micro refusé. Ouvre Réglages Système › Confidentialité et sécurité › Micro, puis coche Notes Réunion.")
+            echouer("Accès au micro refusé. Ouvre Réglages Système › Confidentialité et sécurité › Micro, puis coche Lib Meeting Notes.")
             return
         }
         do {

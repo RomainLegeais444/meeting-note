@@ -1,4 +1,6 @@
-# Notes Réunion
+# Lib Meeting Notes
+
+**Local meeting notes for Mac, powered by Claude.**
 
 Une appli Mac native qui enregistre vos réunions et vos appels, les transcrit sur votre Mac, puis en tire une synthèse claire avec Claude : décisions, actions, points ouverts, schémas et slides. L'équivalent de Plaud ou HeyPocket, sans boîtier et sans abonnement en plus.
 
@@ -25,8 +27,8 @@ Mesuré sur un vrai audio de 10 minutes : note prête en 162 secondes sur un Mac
 Prérequis : macOS 26 ou plus récent, [Homebrew](https://brew.sh), Xcode, et [Claude Code](https://code.claude.com) connecté à votre compte.
 
 ```bash
-git clone https://github.com/RomainLegeais444/notes-reunion.git
-cd notes-reunion
+git clone https://github.com/RomainLegeais444/lib-meeting-notes.git
+cd lib-meeting-notes
 ./scripts/installer.sh
 ```
 

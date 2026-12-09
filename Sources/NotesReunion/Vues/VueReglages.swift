@@ -22,7 +22,7 @@ struct VueReglages: View {
                 Toggle("Proposer d'enregistrer quand un appel démarre", isOn: $reglages.detectionAppel)
             }
             Section("Démarrage et notes") {
-                Toggle("Ouvrir Notes Réunion à l'ouverture de session", isOn: $reglages.ouvertureSession)
+                Toggle("Ouvrir Lib Meeting Notes à l'ouverture de session", isOn: $reglages.ouvertureSession)
                 Button("Modifier la consigne de synthèse…") {
                     NSWorkspace.shared.open(ServiceTraitement.dossierAppli.appendingPathComponent("modele-synthese.md"))
                 }

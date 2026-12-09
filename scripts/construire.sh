@@ -1,9 +1,9 @@
 #!/bin/zsh
-# Compile Notes Réunion et l'emballe en appli : build/Notes Réunion.app
+# Compile Lib Meeting Notes et l'emballe en appli : build/Lib Meeting Notes.app
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-APP="build/Notes Réunion.app"
+APP="build/Lib Meeting Notes.app"
 echo "→ Compilation (release)…"
 swift build -c release --product NotesReunion
 BIN="$(swift build -c release --show-bin-path)/NotesReunion"

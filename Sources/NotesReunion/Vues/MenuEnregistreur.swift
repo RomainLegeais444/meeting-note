@@ -13,7 +13,7 @@ struct MenuEnregistreur: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("Notes Réunion").font(.headline)
+                Text("Lib Meeting Notes").font(.headline)
                 Spacer()
                 Text(libelleEtat).font(.subheadline).foregroundStyle(couleurEtat)
             }
