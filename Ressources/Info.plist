@@ -8,6 +8,8 @@
 	<string>Notes Réunion</string>
 	<key>CFBundleName</key>
 	<string>Notes Réunion</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
 	<key>CFBundleExecutable</key>
 	<string>NotesReunion</string>
 	<key>CFBundleIdentifier</key>

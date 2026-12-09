@@ -19,3 +19,4 @@
 17. Un PDF fait par WKWebView capture l'état du moment : remettre le marqueur « page prête » à faux avant de recharger, puis attendre qu'il repasse à vrai ; et toujours regarder chaque page en vignettes (un graphique trop haut part seul sur la page suivante).
 18. Tester une page WKWebView avec une fenêtre en arrière-plan ment : WebKit fige le rendu des fenêtres cachées (page vide, Markdown brut). Vérifier l'affichage fenêtre au premier plan avant de chercher un bug.
 19. Tout écrivain de `meta.json` passe par `DossierNote.modifier` (verrouillé, relit avant d'écrire) : un `enregistrer(n.meta)` sur une copie ancienne efface le rangement fait entre-temps.
+20. Appli de barre des menus (LSUIElement) : sans `applicationShouldHandleReopen`, un clic sur l'icône dans le Finder ne montre rien et Romain croit qu'elle ne s'ouvre pas. Toujours ouvrir une fenêtre au lancement manuel et au clic sur l'icône.

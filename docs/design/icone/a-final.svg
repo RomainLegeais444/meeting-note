@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E6E2DA"/></linearGradient><radialGradient id="r" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FF7B6C"/><stop offset="1" stop-color="#DE2318"/></radialGradient><filter id="o" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".28"/></filter></defs>
+<rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)" filter="url(#o)"/>
+<rect x="100.5" y="100.5" width="823" height="823" rx="185" fill="none" stroke="#000" stroke-opacity=".08"/>
+<circle cx="322" cy="350" r="88" fill="url(#r)"/>
+<rect x="456" y="314" width="338" height="72" rx="36" fill="#2C2C2E"/>
+<rect x="232" y="528" width="562" height="56" rx="28" fill="#C6C0B6"/>
+<rect x="232" y="640" width="466" height="56" rx="28" fill="#C6C0B6"/>
+<rect x="232" y="752" width="314" height="56" rx="28" fill="#C6C0B6"/></svg>

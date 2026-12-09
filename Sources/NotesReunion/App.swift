@@ -23,7 +23,22 @@ final class Delegue: NSObject, NSApplicationDelegate {
             DetecteurAppel.shared.demarrer()
             ServiceTraitement.shared.demarrer()
             Importeur.shared.demarrer()
+            // Ouverte à la main (Finder, Launchpad, Spotlight) : on montre la bibliothèque.
+            // Pas à l'ouverture de session, ni quand un lien notes-reunion:// la lance.
+            if Self.lanceeParUtilisateur() { FenetreBibliotheque.shared.ouvrir(note: nil) }
         }
+    }
+
+    /// Clic sur l'icône alors que l'appli tourne déjà (barre des menus seule, aucune fenêtre visible).
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        MainActor.assumeIsolated { FenetreBibliotheque.shared.ouvrir(note: nil) }
+        return false
+    }
+
+    private static func lanceeParUtilisateur() -> Bool {
+        guard let evt = NSAppleEventManager.shared().currentAppleEvent,
+              evt.eventID == AEEventID(kAEOpenApplication) else { return false }
+        return evt.paramDescriptor(forKeyword: AEKeyword(keyAEPropData))?.enumCodeValue != OSType(keyAELaunchedAsLogInItem)
     }
 
     /// Commandes externes (Raccourcis, Stream Deck, tests) : notes-reunion://basculer, ://pause, ://panneau, ://reglages, ://bibliotheque[?note=<dossier>], ://importer, ://ouverture-session?activer=oui|non, ://relancer?note=<dossier>
