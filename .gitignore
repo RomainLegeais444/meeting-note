@@ -1,0 +1,8 @@
+essais/audio/
+essais/modeles/
+essais/bin/
+essais/resultats/
+.build/
+build/
+.DS_Store
+.superpowers/
