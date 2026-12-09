@@ -13,7 +13,9 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/NotesReunion"
 sed "s/VERSION_CONSTRUCTION/$(date +%Y%m%d%H%M)/" Ressources/Info.plist > "$APP/Contents/Info.plist"
-[ -f Ressources/AppIcon.icns ] && cp Ressources/AppIcon.icns "$APP/Contents/Resources/"
+# Icône Icon Composer (variantes claire et sombre) compilée en Assets.car + AppIcon.icns de secours.
+xcrun actool Ressources/AppIcon.icon --compile "$APP/Contents/Resources" --platform macosx \
+  --minimum-deployment-target 26.0 --app-icon AppIcon --output-partial-info-plist build/icone-partiel.plist >/dev/null
 [ -d Ressources/web ] && cp -R Ressources/web "$APP/Contents/Resources/"
 for f in Ressources/modele-*.md; do cp "$f" "$APP/Contents/Resources/"; done
 

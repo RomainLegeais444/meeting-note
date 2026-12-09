@@ -10,6 +10,8 @@
 	<string>Lib Meeting Notes</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
+	<key>CFBundleIconName</key>
+	<string>AppIcon</string>
 	<key>CFBundleExecutable</key>
 	<string>NotesReunion</string>
 	<key>CFBundleIdentifier</key>
