@@ -1,4 +1,4 @@
-# BRIEF : appli Lib Meeting Notes (ex-« Notes Réunion », nom de travail jusqu’au 09/12/2026)
+# BRIEF : appli Meeting Note (ex-« Notes Réunion » puis « Lib Meeting Notes », renommée le 19/12/2026)
 
 Décidé avec Romain le 09/12/2026. Ce fichier est la source de vérité du cahier des charges ; toute décision nouvelle va dans `00-PLAN.md`.
 

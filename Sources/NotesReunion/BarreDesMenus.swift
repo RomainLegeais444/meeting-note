@@ -57,7 +57,7 @@ final class FenetreReglages {
         BarreDesMenus.shared.fermer()
         if fenetre == nil {
             let w = NSWindow(contentViewController: NSHostingController(rootView: VueReglages().environmentObject(Reglages.shared)))
-            w.title = "Réglages de Lib Meeting Notes"
+            w.title = "Réglages de Meeting Note"
             w.styleMask = [.titled, .closable]
             w.isReleasedWhenClosed = false
             w.center()

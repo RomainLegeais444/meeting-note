@@ -3,8 +3,8 @@ import NotesCore
 import UniformTypeIdentifiers
 
 /// Import d'audios : bouton « Importer un audio » et dossier iCloud surveillé
-/// `iCloud Drive/Lib Meeting Notes/À traiter` (mémos vocaux, enregistrements d'appels partagés depuis l'iPhone).
-/// Un fichier importé du dossier surveillé est rangé ensuite dans `Lib Meeting Notes/Importés`.
+/// `iCloud Drive/Meeting Note/À traiter` (mémos vocaux, enregistrements d'appels partagés depuis l'iPhone).
+/// Un fichier importé du dossier surveillé est rangé ensuite dans `Meeting Note/Importés`.
 @MainActor
 final class Importeur {
     static let shared = Importeur()
@@ -16,11 +16,14 @@ final class Importeur {
     static var racineICloud: URL? {
         let u = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Mobile Documents/com~apple~CloudDocs", isDirectory: true)
         guard FileManager.default.fileExists(atPath: u.path) else { return nil }
-        let racine = u.appendingPathComponent("Lib Meeting Notes", isDirectory: true)
-        // Ancien nom de l'appli (avant le 09/12/2026) : on déplace le dossier une fois, rien n'est perdu.
-        let ancien = u.appendingPathComponent("Notes Réunion", isDirectory: true)
-        if !FileManager.default.fileExists(atPath: racine.path), FileManager.default.fileExists(atPath: ancien.path) {
-            try? FileManager.default.moveItem(at: ancien, to: racine)
+        let racine = u.appendingPathComponent("Meeting Note", isDirectory: true)
+        // Anciens noms de l'appli (« Notes Réunion », puis « Lib Meeting Notes » jusqu'au 19/12/2026) :
+        // on déplace le dossier une fois, rien n'est perdu.
+        for nom in ["Lib Meeting Notes", "Notes Réunion"] {
+            let ancien = u.appendingPathComponent(nom, isDirectory: true)
+            if !FileManager.default.fileExists(atPath: racine.path), FileManager.default.fileExists(atPath: ancien.path) {
+                try? FileManager.default.moveItem(at: ancien, to: racine)
+            }
         }
         return racine
     }

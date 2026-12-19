@@ -44,7 +44,7 @@ final class CaptureSysteme {
 
         let sortieUID = try Self.sortieParDefautUID()
         let config: [String: Any] = [
-            kAudioAggregateDeviceNameKey: "Lib Meeting Notes",
+            kAudioAggregateDeviceNameKey: "Meeting Note",
             kAudioAggregateDeviceUIDKey: UUID().uuidString,
             kAudioAggregateDeviceMainSubDeviceKey: sortieUID,
             kAudioAggregateDeviceIsPrivateKey: true,
