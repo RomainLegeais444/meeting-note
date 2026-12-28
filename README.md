@@ -42,4 +42,4 @@ L'installeur compile l'appli, installe whisper.cpp, télécharge les modèles de
 
 ## Licence
 
-MIT. Par Romain Legeais, [Liberum Studio](https://liberumstudio.fr).
+MIT. Par Romain Legeais, Liberum Studio.
