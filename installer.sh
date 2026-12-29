@@ -1,6 +1,8 @@
 #!/bin/bash
-# Installe ou met à jour Meeting Note sans Xcode, sans sudo et sans poser de question.
+# Installe ou met à jour Meeting Note, sans Xcode. Si Homebrew manque, ouvre son installeur officiel :
+# l'utilisateur y tape lui-même le mot de passe du Mac, puis la suite reprend toute seule.
 # Usage : bash installer.sh            installe dans /Applications et ouvre l'appli
+#         bash installer.sh --sans-homebrew   garde la transcription d'Apple si Homebrew manque
 #         bash installer.sh --config   lit la configuration du Mac, n'installe rien
 #         bash installer.sh --essai D  installe l'appli seule dans le dossier D, sans l'ouvrir (contrôle)
 set -euo pipefail
@@ -37,6 +39,8 @@ if [ "${1:-}" = "--config" ]; then
   exit 0
 fi
 
+HOMEBREW=oui
+if [ "${1:-}" = "--sans-homebrew" ]; then HOMEBREW=non; fi
 ESSAI=""
 if [ "${1:-}" = "--essai" ]; then ESSAI="${2:?dossier manquant après --essai}"; fi
 
@@ -108,9 +112,28 @@ telecharger() { # nom url empreinte taille octets
   fi
   rm -f "$f.part"; return 1
 }
+installer_homebrew() {
+  local pkg="$TEMP/Homebrew.pkg" fin signature
+  info "Téléchargement de l'installeur officiel de Homebrew (170 Mo)…"
+  curl -fsSL --retry 3 -o "$pkg" "https://github.com/Homebrew/brew/releases/latest/download/Homebrew.pkg" || { note "Homebrew : téléchargement impossible."; return 1; }
+  # Validé par Apple, et signé par l'équipe de Homebrew (927JGANW46).
+  signature="$(pkgutil --check-signature "$pkg" 2>/dev/null || true)"
+  [[ "$signature" == *"trusted by the Apple notary service"* && "$signature" == *"1. Developer ID Installer: "*"(927JGANW46)"* ]] || { note "Homebrew : signature inattendue, paquet ignoré."; return 1; }
+  open "$pkg"
+  echo "👉 Une fenêtre « Homebrew » vient de s'ouvrir : clique sur Continuer, puis tape le mot de passe du Mac. J'attends (15 minutes au plus)…"
+  fin=$((SECONDS + 900))
+  # Le reçu n'est écrit par macOS qu'à la toute fin de l'installation.
+  until pkgutil --pkg-info sh.brew.homebrew >/dev/null 2>&1 && [ -x /opt/homebrew/bin/brew ]; do
+    if [ "$SECONDS" -ge "$fin" ]; then note "Homebrew n'a pas été installé."; return 1; fi
+    sleep 3
+  done
+  BREW=/opt/homebrew/bin/brew
+  ok "Homebrew installé"
+}
+if ! whisper && [ -z "$BREW" ] && [ "$HOMEBREW" = oui ]; then installer_homebrew || true; fi
 if ! whisper && [ -n "$BREW" ]; then
   info "Installation de whisper.cpp avec Homebrew…"
-  "$BREW" install whisper-cpp || true
+  NONINTERACTIVE=1 HOMEBREW_NO_ASK=1 "$BREW" install whisper-cpp </dev/null || true
 fi
 if whisper; then
   mkdir -p "$SUPPORT/modeles"
@@ -125,7 +148,7 @@ if whisper; then
     note "Modèle non téléchargé : transcription d'Apple en attendant. Relance l'installation pour réessayer."
   fi
 else
-  note "Transcription : moteur d'Apple, sur ce Mac (chiffres et dates moins sûrs). Pour mieux : installe Homebrew (https://brew.sh), puis relance l'installation."
+  note "Transcription : moteur d'Apple, sur ce Mac (chiffres et dates moins sûrs). Pour la meilleure transcription : relance l'installation et laisse-la installer Homebrew."
 fi
 
 # 5. Claude Code rédige les notes

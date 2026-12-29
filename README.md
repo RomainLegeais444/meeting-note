@@ -54,10 +54,12 @@ curl -fsSL https://raw.githubusercontent.com/RomainLegeais444/meeting-note/main/
 
 | Sur votre Mac | Résultat |
 |---|---|
-| [Homebrew](https://brew.sh) | Transcription par whisper.cpp, la plus fiable (574 Mo téléchargés une fois) |
-| Pas de Homebrew | Transcription par le moteur d'Apple, moins sûre sur les chiffres et les dates |
+| Avec [Homebrew](https://brew.sh), installé au passage s'il manque | Transcription par whisper.cpp, la plus fiable (574 Mo téléchargés une fois) |
+| Si vous refusez Homebrew | Transcription par le moteur d'Apple, moins sûre sur les chiffres et les dates |
 | [Claude Code](https://code.claude.com) connecté à votre compte | Notes rédigées automatiquement |
 | Pas de Claude Code (même avec Codex) | Réunions transcrites, mais pas rédigées |
+
+Si Homebrew manque, une fenêtre s'ouvre pendant l'installation : vous y tapez le mot de passe de votre Mac, jamais dans la conversation avec l'IA.
 
 Au premier enregistrement, macOS demande l'accès au micro et au son de l'ordinateur.
 
