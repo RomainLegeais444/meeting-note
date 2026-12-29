@@ -21,6 +21,14 @@ stop() { echo "✗ $1" >&2; exit 1; }
 
 whisper() { [ -x /opt/homebrew/bin/whisper-cli ] || [ -x /usr/local/bin/whisper-cli ]; }
 claude_present() { [ -x "$HOME/.local/bin/claude" ] || [ -x "$HOME/.claude/local/claude" ] || [ -x /opt/homebrew/bin/claude ] || [ -x /usr/local/bin/claude ]; }
+codex_present() {
+  local c
+  for c in "$HOME/.local/bin/codex" "$HOME/.npm-global/bin/codex" "$HOME/.volta/bin/codex" "$HOME/.bun/bin/codex" \
+           "$HOME"/.nvm/versions/node/*/bin/codex /opt/homebrew/bin/codex /usr/local/bin/codex /Applications/Codex.app/Contents/Resources/codex; do
+    if [ -x "$c" ]; then return 0; fi
+  done
+  return 1
+}
 BREW="$(command -v brew || true)"
 if [ -z "$BREW" ] && [ -x /opt/homebrew/bin/brew ]; then BREW=/opt/homebrew/bin/brew; fi
 
@@ -36,6 +44,7 @@ if [ "${1:-}" = "--config" ]; then
   echo "whisper=$(oui whisper)"
   echo "modele_transcription=$(oui test -f "$SUPPORT/modeles/ggml-large-v3-turbo-q5_0.bin")"
   echo "claude_code=$(oui claude_present)"
+  echo "codex=$(oui codex_present)"
   exit 0
 fi
 
@@ -90,12 +99,18 @@ fi
 ok "Installée : $APPLI"
 
 # Consigne de rédaction d'une ancienne version : remplacée si elle n'a jamais été modifiée.
-CONSIGNE="$SUPPORT/modele-synthese.md"
-if [ -f "$CONSIGNE" ] && [ "$(shasum -a 256 "$CONSIGNE" | cut -d' ' -f1)" = "1869b02b408274351a4ecfbdebf1f64cda2bb3dc28cd5d8114db47833dd7080a" ]; then
-  mv "$CONSIGNE" "$SUPPORT/modele-synthese.ancien.md"
-  cp "$APPLI/Contents/Resources/modele-synthese.md" "$CONSIGNE"
-  ok "Consigne de rédaction mise à jour"
-fi
+for nom in modele-synthese modele-morceau; do
+  CONSIGNE="$SUPPORT/$nom.md"
+  if [ ! -f "$CONSIGNE" ]; then continue; fi
+  case "$(shasum -a 256 "$CONSIGNE" | cut -d' ' -f1)" in
+    1869b02b408274351a4ecfbdebf1f64cda2bb3dc28cd5d8114db47833dd7080a|\
+    31fd7f7d319d9ef64c9b20140f0a6ef9845fbd9e9d6e5ce0734445a71edfd85f|\
+    13026fc1eb061a09a96f36137a7903b8e1cc1941bc38dfe507818531794a205a)
+      mv "$CONSIGNE" "$SUPPORT/$nom.ancien.md"
+      cp "$APPLI/Contents/Resources/$nom.md" "$CONSIGNE"
+      ok "Consigne de rédaction mise à jour ($nom)" ;;
+  esac
+done
 
 # L'appli s'ouvre tout de suite : elle utilisera le modèle dès qu'il est là.
 open "$APPLI"
@@ -151,11 +166,13 @@ else
   note "Transcription : moteur d'Apple, sur ce Mac (chiffres et dates moins sûrs). Pour la meilleure transcription : relance l'installation et laisse-la installer Homebrew."
 fi
 
-# 5. Claude Code rédige les notes
+# 5. Claude Code ou Codex rédige les notes
 if claude_present; then
   ok "Claude Code trouvé : il rédigera les notes"
+elif codex_present; then
+  ok "Codex trouvé : il rédigera les notes (connecté à ton compte ChatGPT)"
 else
-  note "Claude Code absent : les réunions seront transcrites, mais pas rédigées. Installation : https://code.claude.com"
+  note "Ni Claude Code ni Codex : les réunions seront transcrites, mais pas rédigées. Installe l'un des deux : https://code.claude.com ou https://developers.openai.com/codex"
 fi
 
 ok "Meeting Note est ouverte : icône micro dans la barre des menus. ⌥⌘R démarre ou termine un enregistrement."

@@ -51,6 +51,8 @@ telecharger ggml-silero-v6.2.0.bin \
 # 4. Claude Code (rédaction des synthèses par ton abonnement)
 if [ -x "$HOME/.local/bin/claude" ] || command -v claude >/dev/null 2>&1; then
   ok "Claude Code présent"
+elif [ -x /opt/homebrew/bin/codex ] || command -v codex >/dev/null 2>&1; then
+  ok "Codex présent : il rédigera les notes"
 else
   print -P "%F{yellow}!%f Claude Code absent : les notes seront transcrites mais pas rédigées."
   print "  Installe-le : curl -fsSL https://claude.ai/install.sh | bash   puis tape « claude » et « /login »."

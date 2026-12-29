@@ -1,7 +1,8 @@
 import Foundation
 
-/// Rédige un texte à partir d'une consigne (fichier) et d'une entrée : Claude, ou un faux pour les tests.
+/// Rédige un texte à partir d'une consigne (fichier) et d'une entrée : Claude, Codex, ou un faux pour les tests.
 public protocol Redacteur: Sendable {
+    var nom: String { get }
     func rediger(consigne: URL, texte: String) async throws -> String
 }
 
@@ -34,6 +35,7 @@ public enum ErreurClaude: Error, LocalizedError, Equatable {
 /// Appelle le binaire officiel `claude` en mode `-p` (abonnement de l'utilisateur, 0 €).
 /// Règles : jamais `--bare`, aucun jeton lu ni stocké, seul le champ `result` du JSON est gardé.
 public struct ClientClaude: Redacteur {
+    public let nom = "Claude"
     public var executable: URL
     public var modele: String
     public var delai: TimeInterval

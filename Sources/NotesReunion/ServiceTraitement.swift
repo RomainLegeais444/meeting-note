@@ -169,10 +169,15 @@ final class ServiceTraitement: ObservableObject {
         transcripteurs.append(TranscripteurApple())
         let travail = Self.dossierAppli.appendingPathComponent("claude", isDirectory: true)
         try? FileManager.default.createDirectory(at: travail, withIntermediateDirectories: true)
-        let claude = ClientClaude.trouver() ?? FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".local/bin/claude")
+        let travailCodex = Self.dossierAppli.appendingPathComponent("codex", isDirectory: true)
+        try? FileManager.default.createDirectory(at: travailCodex, withIntermediateDirectories: true)
+        // Claude Code d'abord, Codex s'il est absent ou pas connecté.
+        var redacteurs: [any Redacteur] = []
+        if let c = ClientClaude.trouver() { redacteurs.append(ClientClaude(executable: c, repertoire: travail)) }
+        if let c = ClientCodex.trouver() { redacteurs.append(ClientCodex(executable: c, repertoire: travailCodex)) }
         return ConfigTraitement(
             transcripteurs: transcripteurs,
-            redacteur: ClientClaude(executable: claude, repertoire: travail),
+            redacteur: RedacteurAuChoix(redacteurs) { journal($0) },
             consigne: Self.dossierAppli.appendingPathComponent("modele-synthese.md"),
             consigneMorceau: Self.dossierAppli.appendingPathComponent("modele-morceau.md"),
             dossierWeb: Bundle.main.resourceURL!.appendingPathComponent("web"),

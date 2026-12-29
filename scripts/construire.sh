@@ -12,6 +12,8 @@ echo "→ Assemblage de l'appli…"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/NotesReunion"
+# Sans les symboles de débogage : ils contiennent les chemins du Mac qui compile.
+strip -S "$APP/Contents/MacOS/NotesReunion"
 sed "s/VERSION_CONSTRUCTION/$(date +%Y%m%d%H%M)/" Ressources/Info.plist > "$APP/Contents/Info.plist"
 # Icône Icon Composer (variantes claire et sombre) compilée en Assets.car + AppIcon.icns de secours.
 xcrun actool Ressources/AppIcon.icon --compile "$APP/Contents/Resources" --platform macosx \

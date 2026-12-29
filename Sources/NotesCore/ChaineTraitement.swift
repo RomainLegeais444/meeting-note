@@ -27,14 +27,14 @@ public struct ConfigTraitement: Sendable {
     }
 }
 
-/// Traite une note : transcription (gardée sur disque dès qu'elle existe), synthèse par Claude, page HTML.
+/// Traite une note : transcription (gardée sur disque dès qu'elle existe), synthèse par Claude ou Codex, page HTML.
 /// Chaque résultat intermédiaire est écrit : un nouvel essai reprend là où l'échec a eu lieu.
 public enum ChaineTraitement {
-    /// Un échec qui ne se réglera pas seul (pas de parole, Claude absent ou déconnecté) : pas de nouvel essai automatique.
+    /// Un échec qui ne se réglera pas seul (pas de parole, rédacteur absent ou déconnecté) : pas de nouvel essai automatique.
     public static func estReessayable(_ e: Error) -> Bool {
         switch e {
-        case ErreurTranscription.aucuneParole, ErreurClaude.introuvable, ErreurClaude.nonConnecte: false
-        default: true
+        case ErreurTranscription.aucuneParole: false
+        default: !RedacteurAuChoix.indisponible(e)
         }
     }
 
@@ -47,7 +47,7 @@ public enum ChaineTraitement {
         n = try n.modifier { $0.etat = .synthese }
         surEtape(.synthese)
         let (redige, suggestion) = Rangement.extraire(try await synthese(n, transcription: t, config: config))
-        let markdown = NotesPerso.inserer(NotesPerso.lire(n.url), dans: redige)
+        let markdown = NotesPerso.inserer(NotesPerso.lire(n.url), dans: RenduNote.tiretsDuFil(redige))
         try markdown.write(to: n.url.appendingPathComponent(DossierNote.synthese), atomically: true, encoding: .utf8)
 
         // Fiche relue juste avant d'écrire : un rangement ou un titre posé pendant la synthèse est gardé.
@@ -130,10 +130,10 @@ public enum ChaineTraitement {
         return entete(source: source, m)
     }
 
-    static func entete(source: String, _ m: MetaNote) -> String {
+    static func entete(source: String, _ m: MetaNote, nom: String = NSFullUserName()) -> String {
         """
         Réunion du \(RenduNote.dateLongue(m.debut)), durée \(RenduNote.dureeLisible(m.duree)), source : \(source).
-        Locuteurs : « Moi » = la personne qui enregistre ; « Interlocuteur » = les voix venues de l'ordinateur (appel, visio). Sans étiquette : locuteur inconnu.
+        Locuteurs : « Moi » = la personne qui enregistre\(nom.isEmpty ? "" : " (nom du compte Mac : \(nom))") ; « Interlocuteur » = les voix venues de l'ordinateur (appel, visio). Sans étiquette : locuteur inconnu.
         """
     }
 
@@ -157,7 +157,7 @@ public enum ChaineTraitement {
                 continue
             }
             let de = Transcription.horodatage(m.first?.debut ?? 0), a = Transcription.horodatage(m.last?.fin ?? 0)
-            config.journal("\(n.url.lastPathComponent) : partie \(i + 1)/\(morceaux.count) envoyée à Claude")
+            config.journal("\(n.url.lastPathComponent) : partie \(i + 1)/\(morceaux.count) envoyée au rédacteur")
             let r = try await config.redacteur.rediger(
                 consigne: config.consigneMorceau,
                 texte: "\(tete)\n\nPartie \(i + 1) sur \(morceaux.count) (de \(de) à \(a)).\n\nTranscription de cette partie :\n\(Transcription.texte(m))")

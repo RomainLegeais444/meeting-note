@@ -124,7 +124,7 @@ struct MenuEnregistreur: View {
         let attente = n == 1 ? "1 note en attente" : "\(n) notes en attente"
         let etape: String? = switch traitement.etapeEnCours {
         case .transcription: "Transcription en cours…"
-        case .synthese: "Rédaction par Claude…"
+        case .synthese: "Rédaction de la note…"
         default: nil
         }
         guard let etape else { return attente }

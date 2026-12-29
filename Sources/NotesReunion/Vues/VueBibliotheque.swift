@@ -408,7 +408,7 @@ struct EtatSansPage: View {
 
     private var libelle: String {
         guard traitement.noteEnCours == note.id else { return "En attente de traitement" }
-        return traitement.etapeEnCours == .synthese ? "Rédaction par Claude…" : "Transcription en cours…"
+        return traitement.etapeEnCours == .synthese ? "Rédaction de la note…" : "Transcription en cours…"
     }
 }
 

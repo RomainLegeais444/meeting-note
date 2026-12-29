@@ -226,6 +226,7 @@ struct FauxTranscripteur: Transcripteur {
 }
 
 final class FauxRedacteur: Redacteur, @unchecked Sendable {
+    let nom = "faux"
     var reponses: [Result<String, Error>]
     var entrees: [(URL, String)] = []
     var avant: (() -> Void)?

@@ -188,6 +188,17 @@ public enum RenduNote {
       body.slides .bloc>.rangee .graphique{height:150px}}
     """
 
+    /// Codex oublie parfois le tiret devant les étiquettes du fil : remis ici, sinon les étapes se suivent en un seul paragraphe.
+    static func tiretsDuFil(_ markdown: String) -> String {
+        var dansFil = false
+        return markdown.components(separatedBy: "\n").map { ligne in
+            if ligne.hasPrefix("## ") { dansFil = contientFil(ligne) }
+            guard dansFil, ligne.range(of: #"^\s*(\*\*)?(Contexte|Décision|Action|Question)\s*(\*\*)?\s*:"#, options: .regularExpression) != nil
+            else { return ligne }
+            return "- " + ligne.trimmingCharacters(in: .whitespaces)
+        }.joined(separator: "\n")
+    }
+
     /// Mise en page « fil du temps », style Mac natif : police et couleurs du système, filets fins, aucun décor.
     static let cssFil = """
 
