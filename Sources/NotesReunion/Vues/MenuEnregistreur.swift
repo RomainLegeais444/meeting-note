@@ -28,6 +28,19 @@ struct MenuEnregistreur: View {
                     .tint(controleur.etat == .pause ? .orange : .red)
                 Text(controleur.sonOrdinateurActif ? "Micro et son de l'ordinateur" : "Micro seul")
                     .font(.caption).foregroundStyle(.secondary)
+
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(NotesPerso.titre).font(.subheadline)
+                    TextEditor(text: $controleur.notes)
+                        .font(.body)
+                        .scrollContentBackground(.hidden)
+                        .padding(4)
+                        .frame(height: 96)
+                        .background(Color(nsColor: .textBackgroundColor), in: RoundedRectangle(cornerRadius: 6))
+                        .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(Color(nsColor: .separatorColor)))
+                        .accessibilityLabel(NotesPerso.titre)
+                        .help("Une idée par ligne. Reprises dans le rapport.")
+                }
             }
 
             if case let .erreur(message) = controleur.etat {

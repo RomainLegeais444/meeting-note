@@ -20,3 +20,5 @@
 18. Tester une page WKWebView avec une fenêtre en arrière-plan ment : WebKit fige le rendu des fenêtres cachées (page vide, Markdown brut). Vérifier l'affichage fenêtre au premier plan avant de chercher un bug.
 19. Tout écrivain de `meta.json` passe par `DossierNote.modifier` (verrouillé, relit avant d'écrire) : un `enregistrer(n.meta)` sur une copie ancienne efface le rangement fait entre-temps.
 20. Appli de barre des menus (LSUIElement) : sans `applicationShouldHandleReopen`, un clic sur l'icône dans le Finder ne montre rien et Romain croit qu'elle ne s'ouvre pas. Toujours ouvrir une fenêtre au lancement manuel et au clic sur l'icône.
+22. Design de l’appli (29/12/2026) : style Mac natif et simple, composants et police du système. « Copier les grands » veut dire prendre leurs fonctions absentes chez nous, jamais leur habillage ; pas de charte Liberum, de fond travaillé ni de carte colorée dans Meeting Note.
+23. Icône Icon Composer : dessiner en formes pleines, jamais en traits (`stroke`). `actool` remplit les traits alors que l'aperçu `ictool` les montre bien ; contrôler l'icône extraite de l'appli construite avant d'installer.

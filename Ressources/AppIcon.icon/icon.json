@@ -1,17 +1,17 @@
 {
   "fill": {
-    "automatic-gradient": "srgb:0.96078,0.95294,0.93333,1.00000"
+    "solid": "srgb:0.96863,0.96863,0.97255,1.00000"
   },
   "fill-specializations": [
     {
       "value": {
-        "automatic-gradient": "srgb:0.96078,0.95294,0.93333,1.00000"
+        "solid": "srgb:0.96863,0.96863,0.97255,1.00000"
       }
     },
     {
       "appearance": "dark",
       "value": {
-        "automatic-gradient": "srgb:0.17255,0.17255,0.18431,1.00000"
+        "solid": "srgb:0.13725,0.13725,0.14902,1.00000"
       }
     }
   ],
@@ -19,39 +19,60 @@
     {
       "layers": [
         {
-          "name": "point",
-          "image-name": "point.svg"
+          "name": "ligne-rouge",
+          "image-name": "ligne-rouge.svg",
+          "glass": false
         },
         {
-          "name": "titre",
-          "image-name": "titre.svg",
+          "name": "lignes",
+          "image-name": "lignes.svg",
+          "glass": false,
           "fill-specializations": [
             {
               "value": {
-                "solid": "srgb:0.17255,0.17255,0.18039,1.00000"
+                "solid": "srgb:1.00000,1.00000,1.00000,1.00000"
               }
             },
             {
               "appearance": "dark",
               "value": {
-                "solid": "srgb:0.94902,0.94902,0.96863,1.00000"
+                "solid": "srgb:0.13725,0.13725,0.14902,1.00000"
               }
             }
           ]
         },
         {
-          "name": "lignes",
-          "image-name": "lignes.svg",
+          "name": "pli",
+          "image-name": "pli.svg",
+          "glass": false,
           "fill-specializations": [
             {
               "value": {
-                "solid": "srgb:0.77647,0.75294,0.71373,1.00000"
+                "solid": "srgb:0.60392,0.60392,0.63529,1.00000"
               }
             },
             {
               "appearance": "dark",
               "value": {
-                "solid": "srgb:0.41961,0.41961,0.44706,1.00000"
+                "solid": "srgb:0.64706,0.64706,0.67843,1.00000"
+              }
+            }
+          ]
+        },
+        {
+          "name": "micro",
+          "image-name": "micro.svg",
+          "glass": true,
+          "fill-specializations": [
+            {
+              "value": {
+                "solid": "srgb:0.16863,0.16863,0.18431,1.00000"
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.95686,0.95686,0.96471,1.00000"
               }
             }
           ]
@@ -59,7 +80,7 @@
       ],
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.5
+        "opacity": 0.35
       }
     }
   ],

@@ -1,6 +1,7 @@
 #!/bin/zsh
 # Installe (ou met à jour) Meeting Note : outils, modèles de transcription, appli dans /Applications.
-# Usage : ~/dev/notes-reunion/scripts/installer.sh   (relançable sans risque : ce qui est déjà là est gardé)
+# Pour ceux qui modifient le code (Xcode requis). Sinon : installer.sh à la racine, sans Xcode.
+# Usage : scripts/installer.sh   (relançable sans risque : ce qui est déjà là est gardé)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

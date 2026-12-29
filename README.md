@@ -1,3 +1,5 @@
+<img src="docs/icone.png" width="112" alt="Icône de Meeting Note : un micro dont la tête est une feuille de notes">
+
 # Meeting Note
 
 **Local meeting notes for Mac, powered by Claude.**
@@ -6,33 +8,58 @@ Une appli Mac native qui enregistre vos réunions et vos appels, les transcrit s
 
 Construite entièrement avec Claude Code, par un entrepreneur qui ne code pas. En cours de développement, utilisée tous les jours.
 
-<p>
-<img src="docs/captures/etape2/2-enregistrement.png" alt="Enregistrement en cours dans la barre des menus" width="32%">
-<img src="docs/captures/etape3/note-appel-graphique.jpg" alt="Synthèse avec graphique" width="32%">
-<img src="docs/captures/organisateur/arbre-et-suggestion.png" alt="Bibliothèque rangée par client et projet" width="32%">
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/captures/v0.3/rapport-sombre.png">
+  <img src="docs/captures/v0.3/rapport-clair.png" alt="Note rédigée après une réunion : le résumé, puis le fil des sujets avec les décisions, les actions et les questions" width="58%">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/captures/v0.3/panneau-sombre.png">
+  <img src="docs/captures/v0.3/panneau-clair.png" alt="Enregistrement en cours, avec le champ Mes notes" width="38%">
+</picture>
+
+Exemple tiré d'une réunion inventée.
 
 ## Ce qu'elle fait
 
 1. **Enregistrer** : ⌥⌘R démarre ou termine, ⌥⌘P met en pause sans couper le fichier. Micro, plus en option le son de l'ordinateur pour entendre les participants d'une visio.
 2. **Repérer les appels** : quand FaceTime ou Téléphone prend le micro, l'appli propose de l'enregistrer en un clic.
 3. **Transcrire sur le Mac** : whisper.cpp, avec deux pistes séparées (vous et votre interlocuteur) et l'écho retiré. L'audio ne quitte jamais l'ordinateur.
-4. **Synthétiser** : seul le texte part à Claude, qui rédige une note HTML autonome (résumé, décisions, actions, schémas Mermaid, graphiques) et la range par client et projet. Export PDF en note ou en slides.
-5. **Ne rien perdre** : écriture continue sur disque, file de traitement qui reprend après un redémarrage, journal lisible.
+4. **Noter pendant l'appel** : ce que vous tapez dans « Mes notes » est repris tel quel dans la note.
+5. **Synthétiser** : seul le texte part à Claude, qui rédige une note : résumé, puis fil de la réunion par sujet, avec décisions, actions et questions à filtrer d'un clic. Elle se range par client et projet. Export en PDF, slides, Markdown ou texte.
+6. **Ne rien perdre** : écriture continue sur disque, file de traitement qui reprend après un redémarrage, journal lisible.
 
-Mesuré sur un vrai audio de 10 minutes : note prête en 162 secondes sur un MacBook M1 8 Go. 72 tests automatiques.
+Mesuré sur un vrai audio de 10 minutes : note prête en 162 secondes sur un MacBook M1 8 Go. 82 tests automatiques.
 
 ## Installer
 
-Prérequis : macOS 26 ou plus récent, [Homebrew](https://brew.sh), Xcode, et [Claude Code](https://code.claude.com) connecté à votre compte.
+Il faut un Mac à puce Apple (M1 ou plus récent) et macOS 26 ou plus récent. Pas besoin de Xcode.
 
-```bash
-git clone https://github.com/RomainLegeais444/meeting-note.git
-cd meeting-note
-./scripts/installer.sh
+### Avec Claude Code ou Codex
+
+Collez cette phrase dans Claude Code ou Codex, sur votre Mac :
+
+```text
+Installe Meeting Note sur mon Mac depuis https://github.com/RomainLegeais444/meeting-note en suivant son fichier AGENTS.md.
 ```
 
-L'installeur compile l'appli, installe whisper.cpp, télécharge les modèles de transcription et place l'appli dans Applications. Il peut être relancé sans risque.
+L'IA regarde votre configuration, installe ce qui convient et ouvre l'appli. La même phrase sert à la mettre à jour.
+
+### Dans le Terminal
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/RomainLegeais444/meeting-note/main/installer.sh -o /tmp/installer-meeting-note.sh && bash /tmp/installer-meeting-note.sh
+```
+
+### Selon votre Mac
+
+| Sur votre Mac | Résultat |
+|---|---|
+| [Homebrew](https://brew.sh) | Transcription par whisper.cpp, la plus fiable (574 Mo téléchargés une fois) |
+| Pas de Homebrew | Transcription par le moteur d'Apple, moins sûre sur les chiffres et les dates |
+| [Claude Code](https://code.claude.com) connecté à votre compte | Notes rédigées automatiquement |
+| Pas de Claude Code (même avec Codex) | Réunions transcrites, mais pas rédigées |
+
+Au premier enregistrement, macOS demande l'accès au micro et au son de l'ordinateur.
 
 ## Bon à savoir
 

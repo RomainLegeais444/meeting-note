@@ -6,7 +6,7 @@ private typealias Cible = ModeleBibliotheque.Cible
 
 // MARK: barre latérale
 
-/// À ranger, Récentes, puis les clients et leurs projets, puis Interne. Les notes se déposent sur un projet.
+/// À ranger, Toutes les notes, puis les clients et leurs projets, puis Interne. Les notes se déposent sur un projet.
 struct BarreLaterale: View {
     @EnvironmentObject private var modele: ModeleBibliotheque
     /// Identifiants des clients repliés, séparés par des virgules.
@@ -20,7 +20,7 @@ struct BarreLaterale: View {
                 .badge(arbre.aRanger.count)
                 .tag(Rubrique.aRanger)
                 .dropDestination(for: String.self) { ids, _ in deposer(ids, dans: nil) }
-            Label("Récentes", systemImage: "clock")
+            Label("Toutes les notes", systemImage: "doc.text")
                 .tag(Rubrique.recentes)
 
             if !arbre.clients.isEmpty {
@@ -167,7 +167,7 @@ struct ColonneNotes: View {
         let lignes = liste.map { LigneListe(note: $0, cle: modele.renommage == .note($0.id) ? $0.id : $0.cleLigne) }
         List(lignes, selection: $modele.selection) { ligne in
             let e = ligne.note
-            LigneNote(note: e, chemin: modele.enRecherche ? modele.chemin(e) : nil)
+            LigneNote(note: e)
                 .tag(e.id)
                 .draggable(e.id)
                 .simultaneousGesture(TapGesture(count: 2).onEnded { modele.renommage = .note(e.id) })

@@ -46,7 +46,8 @@ public enum ChaineTraitement {
 
         n = try n.modifier { $0.etat = .synthese }
         surEtape(.synthese)
-        let (markdown, suggestion) = Rangement.extraire(try await synthese(n, transcription: t, config: config))
+        let (redige, suggestion) = Rangement.extraire(try await synthese(n, transcription: t, config: config))
+        let markdown = NotesPerso.inserer(NotesPerso.lire(n.url), dans: redige)
         try markdown.write(to: n.url.appendingPathComponent(DossierNote.synthese), atomically: true, encoding: .utf8)
 
         // Fiche relue juste avant d'écrire : un rangement ou un titre posé pendant la synthèse est gardé.
@@ -141,7 +142,7 @@ public enum ChaineTraitement {
         let tete = entete(n.meta)
         // Proposition de rangement demandée seulement pour une note pas encore rangée, et dans l'appel final.
         let rangee = ((try? DossierNote.ouvrir(n.url).meta) ?? n.meta).projet != nil
-        let fin = rangee ? "" : "\n\n" + Rangement.consigne(config.organisation())
+        let fin = NotesPerso.consigne(NotesPerso.lire(n.url)) + (rangee ? "" : "\n\n" + Rangement.consigne(config.organisation()))
         if morceaux.count <= 1 {
             return try await config.redacteur.rediger(consigne: config.consigne, texte: "\(tete)\n\nTranscription :\n\(t.texte)\(fin)")
         }

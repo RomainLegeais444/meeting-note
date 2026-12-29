@@ -1,6 +1,7 @@
 import AppKit
 import NotesCore
 import SwiftUI
+import UniformTypeIdentifiers
 import WebKit
 
 // MARK: modèle
@@ -252,10 +253,9 @@ struct VueBibliotheque: View {
     }
 }
 
+/// Une ligne de la liste. Le client et le projet n'y figurent jamais (choix de Romain, 29/12/2026).
 struct LigneNote: View {
     let note: ElementNote
-    /// Affiché sous la date pendant une recherche : « Client › Projet » ou « À ranger ».
-    var chemin: String? = nil
     @EnvironmentObject private var modele: ModeleBibliotheque
 
     var body: some View {
@@ -275,9 +275,6 @@ struct LigneNote: View {
                 PastilleEtat(etat: note.meta.etat)
             }
             .font(.caption).foregroundStyle(.secondary)
-            if let chemin {
-                Label(chemin, systemImage: "folder").font(.caption).foregroundStyle(.secondary).lineLimit(1)
-            }
         }
         .padding(.vertical, 3)
     }
@@ -305,6 +302,27 @@ struct DetailNote: View {
 
     private var pagePrete: Bool { FileManager.default.fileExists(atPath: note.page.path) }
     private var occupee: Bool { note.meta.etat == .enregistrement || traitement.noteEnCours == note.id }
+    private var synthesePresente: Bool { FileManager.default.fileExists(atPath: note.url.appendingPathComponent(DossierNote.synthese).path) }
+
+    /// Enregistre la synthèse en Markdown (fichier tel quel) ou en texte brut, à l'endroit choisi.
+    private func exporterSynthese(texte: Bool) {
+        guard let fenetre = NSApp.keyWindow ?? NSApp.mainWindow,
+              let md = try? String(contentsOf: note.url.appendingPathComponent(DossierNote.synthese), encoding: .utf8) else { return }
+        let panneau = NSSavePanel()
+        panneau.allowedContentTypes = [texte ? .plainText : (UTType(filenameExtension: "md") ?? .plainText)]
+        let propre = note.titreAffiche.replacingOccurrences(of: "/", with: "-").replacingOccurrences(of: ":", with: " -")
+        panneau.nameFieldStringValue = propre + (texte ? ".txt" : ".md")
+        panneau.directoryURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
+        panneau.beginSheetModal(for: fenetre) { reponse in
+            guard reponse == .OK, let url = panneau.url else { return }
+            do {
+                try (texte ? RenduNote.texte(markdown: md) : md).write(to: url, atomically: true, encoding: .utf8)
+                NSWorkspace.shared.activateFileViewerSelecting([url])
+            } catch {
+                NSSound.beep()
+            }
+        }
+    }
 
     var body: some View {
         Group {
@@ -337,6 +355,13 @@ struct DetailNote: View {
                         Button("Slides (PDF paysage)") { web.exporterPDF(titre: note.titreAffiche, slides: true) }
                     } label: { Label("Exporter en PDF", systemImage: "arrow.down.doc") }
                         .help("Exporter en PDF")
+                }
+                if synthesePresente {
+                    Menu {
+                        Button("Markdown (.md)") { exporterSynthese(texte: false) }
+                        Button("Texte (.txt)") { exporterSynthese(texte: true) }
+                    } label: { Label("Exporter en texte", systemImage: "doc.plaintext") }
+                        .help("Exporter la synthèse en Markdown ou en texte brut")
                 }
                 Button { traitement.relancerNote(note.id) } label: { Label("Rédiger à nouveau", systemImage: "arrow.clockwise") }
                     .disabled(occupee)

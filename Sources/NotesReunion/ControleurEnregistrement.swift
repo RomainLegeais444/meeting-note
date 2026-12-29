@@ -11,6 +11,8 @@ final class ControleurEnregistrement: ObservableObject {
     @Published private(set) var niveau: Float = 0
     @Published private(set) var sonOrdinateurActif = false
     @Published private(set) var derniereNote: URL?
+    /// Notes tapées dans le panneau, gardées sur le disque à chaque frappe.
+    @Published var notes = "" { didSet { if notes != oldValue { garderNotes() } } }
 
     private var machine = MachineEnregistreur()
     private var chrono = Chrono()
@@ -77,6 +79,7 @@ final class ControleurEnregistrement: ObservableObject {
         do {
             let n = try DossierNote.creer(dans: DossierNote.racineParDefaut, debut: Date(), source: source, appli: appli)
             note = n
+            garderNotes() // tapées pendant le démarrage
             let em = try EcrivainCAF(url: n.url.appendingPathComponent(DossierNote.pisteMicro))
             ecrivains = [em]
             let m = CaptureMicro(ecrivain: em)
@@ -186,6 +189,7 @@ final class ControleurEnregistrement: ObservableObject {
         chrono.suspendre(Date())
         let n = note
         micro = nil; systeme = nil; ecrivains = []; note = nil; niveau = 0
+        notes = "" // après note = nil : le fichier de la note terminée n'est pas touché
         enregistreUnAppel = false; source = .enregistrement; appli = nil
         if let n {
             journal("enregistrement terminé : \(n.url.lastPathComponent), \(Int(chrono.duree(Date()))) s")
@@ -207,10 +211,20 @@ final class ControleurEnregistrement: ObservableObject {
         // Fiche relue au moment d'écrire : un rangement ou un titre posé pendant l'enregistrement est gardé.
         if let n = note { _ = try? n.modifier { $0.etat = .echec; $0.erreur = message } }
         note = nil
+        notes = ""
         enregistreUnAppel = false; source = .enregistrement; appli = nil
         machine.echec(message)
         etat = machine.etat
         Notifications.shared.envoyer(titre: "Enregistrement impossible", texte: message)
+    }
+
+    private func garderNotes() {
+        guard let note else { return }
+        do {
+            try NotesPerso.ecrire(notes, dans: note.url)
+        } catch {
+            journal("ERREUR notes non enregistrées : \(error.localizedDescription)")
+        }
     }
 
     /// Les deux pistes gardent la même longueur à chaque pause : elles restent synchrones au mixage.

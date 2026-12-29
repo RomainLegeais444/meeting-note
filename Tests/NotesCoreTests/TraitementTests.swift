@@ -219,13 +219,13 @@ private let racineProjet = URL(fileURLWithPath: #filePath).deletingLastPathCompo
 
 // MARK: chaîne complète avec faux moteurs
 
-private struct FauxTranscripteur: Transcripteur {
+struct FauxTranscripteur: Transcripteur {
     let nom: String
     let resultat: @Sendable (URL) throws -> [Segment]
     func transcrire(_ audio: URL) async throws -> [Segment] { try resultat(audio) }
 }
 
-private final class FauxRedacteur: Redacteur, @unchecked Sendable {
+final class FauxRedacteur: Redacteur, @unchecked Sendable {
     var reponses: [Result<String, Error>]
     var entrees: [(URL, String)] = []
     var avant: (() -> Void)?
