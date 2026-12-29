@@ -93,12 +93,17 @@ if [ -f "$CONSIGNE" ] && [ "$(shasum -a 256 "$CONSIGNE" | cut -d' ' -f1)" = "186
   ok "Consigne de rédaction mise à jour"
 fi
 
+# L'appli s'ouvre tout de suite : elle utilisera le modèle dès qu'il est là.
+open "$APPLI"
+
 # 4. Transcription : whisper.cpp si Homebrew est là, sinon la reconnaissance vocale d'Apple
-telecharger() { # nom url empreinte taille
+empreinte() { /usr/bin/openssl dgst -sha256 "$1" | awk '{print $NF}'; }
+# Un modèle n'arrive à sa place qu'après contrôle de son empreinte : ensuite, sa taille suffit.
+telecharger() { # nom url empreinte taille octets
   local f="$SUPPORT/modeles/$1"
-  if [ -f "$f" ] && [ "$(shasum -a 256 "$f" | cut -d' ' -f1)" = "$3" ]; then ok "$1 déjà présent"; return 0; fi
+  if [ -f "$f" ] && [ "$(stat -f %z "$f")" = "$5" ]; then ok "$1 déjà présent"; return 0; fi
   info "Téléchargement de $1 ($4)…"
-  if curl -fsSL --retry 3 -o "$f.part" "$2" && [ "$(shasum -a 256 "$f.part" | cut -d' ' -f1)" = "$3" ]; then
+  if curl -fsSL --retry 3 -o "$f.part" "$2" && [ "$(empreinte "$f.part")" = "$3" ]; then
     mv "$f.part" "$f"; ok "$1 installé"; return 0
   fi
   rm -f "$f.part"; return 1
@@ -111,10 +116,10 @@ if whisper; then
   mkdir -p "$SUPPORT/modeles"
   if telecharger ggml-large-v3-turbo-q5_0.bin \
        "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q5_0.bin" \
-       394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2 "574 Mo" &&
+       394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2 "574 Mo" 574041195 &&
      telecharger ggml-silero-v6.2.0.bin \
        "https://huggingface.co/ggml-org/whisper-vad/resolve/main/ggml-silero-v6.2.0.bin" \
-       2aa269b785eeb53a82983a20501ddf7c1d9c48e33ab63a41391ac6c9f7fb6987 "1 Mo"; then
+       2aa269b785eeb53a82983a20501ddf7c1d9c48e33ab63a41391ac6c9f7fb6987 "1 Mo" 885098; then
     ok "Transcription : whisper.cpp, sur ce Mac"
   else
     note "Modèle non téléchargé : transcription d'Apple en attendant. Relance l'installation pour réessayer."
@@ -130,5 +135,4 @@ else
   note "Claude Code absent : les réunions seront transcrites, mais pas rédigées. Installation : https://code.claude.com"
 fi
 
-open "$APPLI"
 ok "Meeting Note est ouverte : icône micro dans la barre des menus. ⌥⌘R démarre ou termine un enregistrement."
